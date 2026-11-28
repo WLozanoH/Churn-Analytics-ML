@@ -1,0 +1,7 @@
+# Core analysis and modeling dependencies are declared in pyproject.toml.
+# This file also adds notebook, testing, and linting tools for local development.
+-e .
+ipykernel>=6.29
+jupyterlab>=4.2
+pytest>=8.0
+ruff>=0.11
