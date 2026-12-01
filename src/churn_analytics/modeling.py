@@ -1,4 +1,4 @@
-"""Preprocessing and classification pipelines for the churn notebooks."""
+"""Preprocesamiento y pipelines de clasificación para los notebooks de churn."""
 
 from __future__ import annotations
 
@@ -17,9 +17,9 @@ ModelName = Literal["baseline", "logistic_regression", "random_forest"]
 
 
 def build_preprocessor(features: pd.DataFrame) -> ColumnTransformer:
-    """Build leakage-safe imputers, scaling, and one-hot encoding by dtype."""
+    """Construye imputación, escalado y codificación según el tipo de dato."""
     if features.empty or len(features.columns) == 0:
-        raise ValueError("At least one feature column is required.")
+        raise ValueError("Se requiere al menos una columna de características.")
 
     numeric_columns = features.select_dtypes(include=["number"]).columns.tolist()
     categorical_columns = features.select_dtypes(exclude=["number"]).columns.tolist()
@@ -51,11 +51,11 @@ def build_model_pipeline(
     model_name: ModelName = "random_forest",
     random_state: int = 42,
 ) -> Pipeline:
-    """Create a preprocessing + classifier pipeline for notebook evaluation.
+    """Crea un pipeline de preprocesamiento y clasificador para evaluación.
 
-    Supported classifiers are a majority-class baseline, class-weighted logistic
-    regression, and a class-weighted random forest. All learned preprocessing is
-    fitted inside the pipeline to avoid leakage across train/test splits.
+    Admite un baseline mayoritario, regresión logística ponderada y Random
+    Forest ponderado. El preprocesamiento se ajusta dentro de cada partición
+    para evitar fuga de información entre entrenamiento y prueba.
     """
     classifiers = {
         "baseline": DummyClassifier(strategy="prior"),
@@ -72,7 +72,7 @@ def build_model_pipeline(
     if model_name not in classifiers:
         valid_names = ", ".join(classifiers)
         raise ValueError(
-            f"Unknown model_name {model_name!r}; choose from {valid_names}."
+            f"Modelo {model_name!r} desconocido; elige entre {valid_names}."
         )
 
     return Pipeline(

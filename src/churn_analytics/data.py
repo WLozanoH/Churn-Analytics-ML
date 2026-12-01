@@ -1,4 +1,4 @@
-"""Load and prepare the nested Telecom X customer records."""
+"""Carga y preparación de los registros anidados de Telecom X."""
 
 from __future__ import annotations
 
@@ -11,13 +11,10 @@ import pandas as pd
 
 
 def normalize_records(records: Any) -> pd.DataFrame:
-    """Flatten JSON records and standardize their column names.
+    """Aplana los registros JSON y estandariza los nombres de sus columnas.
 
-    Parameters
-    ----------
-    records:
-        A sequence of customer dictionaries, a single customer dictionary, or
-        a wrapper dictionary containing a ``data`` or ``customers`` sequence.
+    ``records`` puede ser una lista de clientes, un solo cliente o un objeto
+    contenedor con una lista bajo ``data``, ``customers`` o ``records``.
     """
     if isinstance(records, Mapping):
         for key in ("data", "customers", "records"):
@@ -29,11 +26,13 @@ def normalize_records(records: Any) -> pd.DataFrame:
             records = [records]
 
     if not isinstance(records, list):
-        raise TypeError("JSON data must be a customer object or a list of objects.")
+        raise TypeError(
+            "Los datos JSON deben ser un objeto de cliente o una lista de objetos."
+        )
     if not records:
         return pd.DataFrame()
     if not all(isinstance(record, Mapping) for record in records):
-        raise TypeError("Every customer record must be a JSON object.")
+        raise TypeError("Cada registro de cliente debe ser un objeto JSON.")
 
     frame = pd.json_normalize(records, sep=".")
     frame.columns = [str(column).strip().lower() for column in frame.columns]
@@ -41,14 +40,14 @@ def normalize_records(records: Any) -> pd.DataFrame:
 
 
 def load_data(path: str | Path) -> pd.DataFrame:
-    """Read a JSON file and flatten its customer records."""
+    """Lee un JSON y aplana sus registros de clientes en un DataFrame."""
     with Path(path).open(encoding="utf-8") as data_file:
         records = json.load(data_file)
     return normalize_records(records)
 
 
 def clean_data(frame: pd.DataFrame) -> pd.DataFrame:
-    """Normalize text, target labels, and numeric charges without dropping rows."""
+    """Normaliza textos, etiquetas y cargos sin eliminar registros."""
     cleaned = frame.copy()
     cleaned.columns = [str(column).strip().lower() for column in cleaned.columns]
 
