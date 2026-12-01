@@ -15,7 +15,7 @@ python -m pip install -e .
 Copy-Item .env.example .env
 ```
 
-Coloca `TelecomX_Data.json` en `data/raw/` (esa carpeta y sus datos están excluidos de Git). Si el archivo está en otra ubicación, edita `TELECOMX_DATA_PATH` en `.env`. Luego abre Jupyter:
+Coloca `data.json` en `data/raw/` (esa carpeta y sus datos están excluidos de Git). Si el archivo está en otra ubicación, edita `TELECOMX_DATA_PATH` en `.env`. Luego abre Jupyter:
 
 ```powershell
 jupyter lab

@@ -6,7 +6,7 @@ El repositorio convierte los desarrollos de EDA y predicción de Telecom X en do
 
 ## Preparación de los datos
 
-1. Obtener el JSON fuente por el canal autorizado y guardarlo localmente en `data/raw/TelecomX_Data.json`, o establecer `TELECOMX_DATA_PATH` en `.env`.
+1. Obtener el JSON fuente por el canal autorizado y guardarlo localmente en `data/raw/data.json`, o establecer `TELECOMX_DATA_PATH` en `.env`.
 2. No subir el JSON, credenciales, archivos `.env` ni datos derivados que puedan identificar clientes.
 3. `load_data` aplana los objetos anidados usando nombres separados por puntos. `clean_data` estandariza nombres/texto, convierte `Churn` a 0/1 y `account.charges.total` a numérico; los importes vacíos quedan como valores faltantes para imputarlos dentro del pipeline.
 4. Las figuras se escriben en `docs/figures/` desde las celdas de los notebooks.
